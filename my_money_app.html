@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Money">
+<meta name="theme-color" content="#f4f4f5">
+<title>My Money</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f5;color:#111;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+.app{max-width:520px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.title{font-size:30px;font-weight:800}.date{color:#777;font-size:13px}
+.hero{background:#111;color:#fff;border-radius:26px;padding:22px;margin-bottom:12px}.hero small{color:#bbb}.hero .big{font-size:42px;font-weight:850;margin:4px 0 14px}.hero .pill{display:inline-block;background:#292929;border-radius:999px;padding:7px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 12px #0000000a}.emoji{font-size:22px}.label{font-size:13px;color:#707070;margin-top:7px}.amount{font-size:25px;font-weight:800;margin:2px 0 8px}.muted{font-size:12px;color:#888}
+.track{height:8px;background:#e7e7e9;border-radius:10px;overflow:hidden}.fill{height:100%;background:#111;border-radius:10px}
+.section{margin-top:18px}.section h2{font-size:20px;margin:0 0 10px}.pay{background:#fff;border-radius:18px;padding:14px;margin-bottom:9px}.payhead{display:flex;justify-content:space-between;font-weight:750}.pay small{display:block;color:#777;margin-top:5px;line-height:1.4}
+button{border:0;border-radius:13px;padding:11px 14px;background:#111;color:#fff;font-weight:700}.edit{margin-top:12px;width:100%}
+.sheet{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:flex-end}.sheet.on{display:flex}.panel{background:#f4f4f5;width:100%;max-width:520px;margin:auto;border-radius:24px 24px 0 0;padding:20px 16px calc(22px + env(safe-area-inset-bottom))}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}.row input{width:100px;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.save{width:100%;margin-top:10px}.close{background:#ddd;color:#111;width:100%;margin-top:8px}
+.notice{background:#fff7df;border-radius:16px;padding:13px;font-size:13px;line-height:1.4;color:#5e4b15}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div><div class="title">💰 My Money</div><div class="date">Your plan, one payday at a time.</div></div></div>
+
+<div class="hero">
+<small>MAIN ACCOUNT</small>
+<div class="big">£<span id="main">30</span></div>
+<span class="pill">🎯 Keep the buffer growing</span>
+</div>
+
+<div class="grid">
+<div class="card"><div class="emoji">🏖️</div><div class="label">Current holiday</div><div class="amount">£<span id="holiday">400</span></div><div class="track"><div class="fill" id="hb"></div></div><div class="muted">£1,000 target</div></div>
+<div class="card"><div class="emoji">🚗</div><div class="label">Car fund</div><div class="amount">£<span id="car">1,000</span></div><div class="muted">Starting pot</div></div>
+<div class="card"><div class="emoji">✈️</div><div class="label">Next holiday</div><div class="amount">£<span id="next">500</span></div><div class="muted">+£50 every Friday</div></div>
+<div class="card"><div class="emoji">💳</div><div class="label">Credit card</div><div class="amount">£<span id="debt">100</span></div><div class="muted">Goal: £0</div></div>
+</div>
+
+<div class="section">
+<h2>📅 Coming up</h2>
+<div class="pay"><div class="payhead"><span>Fri 7 Aug</span><span>£556 pay</span></div><small>Friend £50 • payments £73.49 • Mum £50 • holiday £150 • spending £120</small></div>
+<div class="pay"><div class="payhead"><span>Fri 14 Aug</span><span>£556 pay</span></div><small>Payments £84 • card £25 • Mum £50 • holiday £150 • spending £120</small></div>
+<div class="pay"><div class="payhead"><span>Fri 21 Aug</span><span>£556 pay</span></div><small>Card £25 • Mum £50 • driving £90 • holiday £300 • spending £120</small></div>
+<div class="pay"><div class="payhead"><span>Fri 28 Aug</span><span>£556 pay</span></div><small>Phone £140 • driving £90 • card £50 • Mum £50</small></div>
+<div class="pay"><div class="payhead"><span>Fri 4 Sep</span><span>£556 pay</span></div><small>Friend £100 • savings £100 • Mum £50 • spending £120</small></div>
+<div class="pay"><div class="payhead"><span>Fri 11 Sep</span><span>£556 pay</span></div><small>Friend £100 • savings £100 • Mum £50 • spending £120</small></div>
+<div class="pay"><div class="payhead"><span>Mon 14 Sep</span><span>~£2,700</span></div><small>Student finance. Planned pots: £1,000 car + £500 next holiday.</small></div>
+</div>
+
+<div class="section">
+<h2>🔁 Every Friday after the holiday</h2>
+<div class="card">
+<div class="row"><span>🚗 Car</span><b>+£50</b></div>
+<div class="row"><span>✈️ Holiday</span><b>+£50</b></div>
+<div class="row"><span>💰 Savings</span><b>+£100</b></div>
+<div class="row"><span>👩 Mum</span><b>−£50</b></div>
+<div class="row"><span>💷 Spending</span><b>£120</b></div>
+</div>
+</div>
+
+<div class="section"><div class="notice">💡 The goal isn't to never spend money. It's to have money set aside first, so the money you spend afterwards is actually yours to enjoy.</div><button class="edit" onclick="openEdit()">✏️ Update my numbers</button></div>
+</div>
+
+<div class="sheet" id="sheet"><div class="panel">
+<h2 style="margin-top:0">Update balances</h2>
+<div class="row"><span>Main account</span><input id="mi" type="number" value="30"></div>
+<div class="row"><span>Current holiday</span><input id="hi" type="number" value="400"></div>
+<div class="row"><span>Car fund</span><input id="ci" type="number" value="1000"></div>
+<div class="row"><span>Next holiday</span><input id="ni" type="number" value="500"></div>
+<div class="row"><span>Credit card owed</span><input id="di" type="number" value="100"></div>
+<button class="save" onclick="save()">Save</button><button class="close" onclick="closeEdit()">Cancel</button>
+</div></div>
+
+<script>
+const ids=[["mi","main"],["hi","holiday"],["ci","car"],["ni","next"],["di","debt"]];
+function render(d){ids.forEach(([i,o])=>document.getElementById(o).textContent=Math.round(d[o]||0).toLocaleString());document.getElementById("hb").style.width=Math.min(100,(d.holiday||0)/1000*100)+"%";}
+function save(){let d={};ids.forEach(([i,o])=>d[o]=Number(document.getElementById(i).value)||0);localStorage.setItem("moneyDashboard",JSON.stringify(d));render(d);closeEdit();}
+function openEdit(){let d=JSON.parse(localStorage.getItem("moneyDashboard")||'{"main":30,"holiday":400,"car":1000,"next":500,"debt":100}');ids.forEach(([i,o])=>document.getElementById(i).value=d[o]);document.getElementById("sheet").classList.add("on");}
+function closeEdit(){document.getElementById("sheet").classList.remove("on");}
+let d=JSON.parse(localStorage.getItem("moneyDashboard")||'{"main":30,"holiday":400,"car":1000,"next":500,"debt":100}');render(d);
+</script>
+</body>
+</html>
